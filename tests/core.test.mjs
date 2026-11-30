@@ -24,6 +24,10 @@ test('rejeita nome muito curto', () => {
   assert.equal(validarInscricao({ nome: 'A', oportunidadeId: 'reforco' }).valida, false);
 });
 
+test('rejeita nome com números', () => {
+  assert.equal(validarInscricao({ nome: 'Nicolas123', oportunidadeId: 'reforco' }).valida, false);
+});
+
 test('rejeita oportunidade inexistente', () => {
   assert.equal(validarInscricao({ nome: 'Ana', oportunidadeId: 'desconhecida' }).valida, false);
 });

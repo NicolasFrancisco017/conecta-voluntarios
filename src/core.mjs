@@ -11,15 +11,21 @@ export function normalizarNome(nome) {
 
 export function validarInscricao({ nome, oportunidadeId } = {}) {
   const nomeNormalizado = normalizarNome(nome);
+
   if (nomeNormalizado.length < 2 || nomeNormalizado.length > 60) {
     return { valida: false, mensagem: 'Informe um nome entre 2 e 60 caracteres.' };
   }
+
+  if (/\d/.test(nomeNormalizado)) {
+    return { valida: false, mensagem: 'O nome não pode conter números.' };
+  }
+
   if (!oportunidades.some(({ id }) => id === oportunidadeId)) {
     return { valida: false, mensagem: 'Selecione uma oportunidade válida.' };
   }
+
   return { valida: true, mensagem: '', nome: nomeNormalizado, oportunidadeId };
 }
-
 export function contarPorOportunidade(inscricoes, oportunidadeId) {
   return inscricoes.filter((item) => item.oportunidadeId === oportunidadeId).length;
 }
